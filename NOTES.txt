@@ -1,0 +1,80 @@
+Notes from the build
+====================
+
+What was found over the two days this took, in the order it was found, dead
+ends included. Taken from the project log. Details of my own network are cut.
+
+Counter: Smiirl COUNTER FO5D, the Instagram model, 5 digits.
+
+
+Dec 1, 2026
+-----------
+Goal: show numbers we choose. Smiirl offers no way to convert this model to a
+Custom counter.
+
+jonpulsifer/infra (GitHub) runs a Smiirl counter from a homelab. ESP32
+firmware smiirl_2.0.7-1, plain HTTP to api.smiirl.com, no TLS. The key in the
+URL isn't checked against anything. A DNS entry pointing api.smiirl.com at his
+server was enough.
+
+Unknown at this point: whether the Instagram model boots the same way.
+
+The counter has a local web page in the older OpenWrt style, with a test
+endpoint:
+    /cgi-bin/luci/smiirl/api/test/number?number=
+It drives raw flap positions, not numbers. Sent 12345, showed 23456. 9 shows
+blank. It can't show 0. Not usable.
+
+The settings page has a DNS field. Set it to the server. No lookups arrived.
+
+
+Dec 2, 2026
+-----------
+From packet captures:
+
+- The counter ignores the IP, gateway and DNS on its own settings page. It
+  takes them from the router. That's why the DNS field did nothing. Each Apply
+  on that page knocks it offline for about 4 minutes. Leave the page alone.
+
+- It is the ESP32 firmware after all.
+      User-Agent: ESP32 HTTP Client/1.0
+      Host: api.smiirl.com
+  At boot: looks up api.smiirl.com, then GET /v1.0/<id>/<key>, then long
+  polls GET /<id>/number. GET /number shows up at boot and after a reconnect.
+
+- Smiirl answers GET /number at once with {"number":1}. That was the "1" the
+  counter showed before the switch. Smiirl holds only /<id>/number, for about
+  17 s.
+
+With its traffic arriving at the server, the counter went silent. Two causes:
+
+1. The server was holding GET /number open like the display poll. /number is
+   the internet check. It has to be answered at once with exactly
+   {"number":1}, 12 bytes, or the counter goes to setup mode.
+
+2. Opening any of the counter's own pages makes it stop polling until it
+   restarts.
+
+After that the number showed, with every digit off by the same amount. Each
+change turns every drum one full revolution, and a value sent mid-turn leaves
+them out of step. Fix: different values at least 10 s apart (SETTLE in
+server.py), then one calibration pass. Calibration done at 15:48 and it has
+been right since.
+
+Flaps per drum: 0-9, "a" blank, "b" stripes. An int gets leading blanks. A
+5-character string sets each drum, e.g. 24b00 for two numbers with a divider.
+
+Error 003 "no access to internet" on the counter's error page was stale, left
+from an Apply. Cleared.
+
+
+Since
+-----
+- Smiirl's servers change address now and then. Pointing the name at the
+  server by DNS isn't affected.
+- While redirected, the counter can't get firmware updates. An update could
+  add TLS and close this off.
+
+Not done
+- clock and countdown modes
+- alternating between two values

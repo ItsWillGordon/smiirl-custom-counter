@@ -1,0 +1,24 @@
+Two minutes of what the counter asks for, from the server's trace.log,
+Dec 20 2026. The device id and key are masked and the display value is
+changed. The lines are otherwise as logged.
+
+One bootstrap a minute, a display poll roughly every 14 seconds in between.
+The value didn't change in this stretch, so every poll was held for the full
+12 seconds and then answered with the same thing. GET /number and the status
+POST don't appear here. In about 5,000 logged requests they showed up 3 times
+each, at a boot or reconnect.
+
+12-20 22:14:01 GET /v1.0/<id>/<key> -> {"result":true,"v":"smiirl_2.0.7-1","attribute":"number","ur
+12-20 22:14:14 GET /<id>/number -> {"number":"24b00"}
+12-20 22:14:28 GET /<id>/number -> {"number":"24b00"}
+12-20 22:14:43 GET /<id>/number -> {"number":"24b00"}
+12-20 22:14:57 GET /<id>/number -> {"number":"24b00"}
+12-20 22:15:01 GET /v1.0/<id>/<key> -> {"result":true,"v":"smiirl_2.0.7-1","attribute":"number","ur
+12-20 22:15:12 GET /<id>/number -> {"number":"24b00"}
+12-20 22:15:26 GET /<id>/number -> {"number":"24b00"}
+12-20 22:15:40 GET /<id>/number -> {"number":"24b00"}
+12-20 22:15:54 GET /<id>/number -> {"number":"24b00"}
+12-20 22:16:01 GET /v1.0/<id>/<key> -> {"result":true,"v":"smiirl_2.0.7-1","attribute":"number","ur
+
+(Lines are cut at 60 characters by the trace, which is why the bootstrap
+reply stops mid-word.)
