@@ -1,8 +1,14 @@
 # Running it with a real Smiirl counter
 
-Try the [simulator](../README.md#try-it-in-two-minutes-no-counter-needed) first. Once that works, a real counter needs two more things: the server on port 80, and your network sending the counter's requests for `api.smiirl.com` to that server.
+Try the [simulator](../README.md#try-the-smiirl-counter-simulator-in-two-minutes) first. Once that works, a real counter needs two more things: the server on port 80, and your network sending the counter's requests for `api.smiirl.com` to that server.
 
-Do this only with a counter you own, on a network you run.
+## Before you start
+
+Do this only with a counter you own, on a network you run. Smiirl doesn't support any of this.
+
+- While the counter is pointed at your server, it can't fetch firmware updates from Smiirl.
+- Without `SMIIRL_TOKEN`, anyone on your network who can reach the server can change the number. Keep it off the public internet either way.
+- `/set` is refused when it arrives under the `api.smiirl.com` name, so a web page can't change your number by linking to that address.
 
 ## 1. Run the server where the counter can reach it
 
@@ -83,10 +89,3 @@ The server writes two files in `SMIIRL_DATA_DIR`:
 Each log starts again when it reaches about 1 MB and keeps one older copy.
 
 `number.json` holds the current value, so a restart shows the same number.
-
-## Good to know
-
-- While the counter is pointed at your server, it can't fetch firmware updates from Smiirl.
-- Without `SMIIRL_TOKEN`, anyone on your network who can reach the server can change the number. Keep it off the public internet either way.
-- `/set` is refused when it arrives under the `api.smiirl.com` name, so a web page can't change your number by linking to that address.
-- Smiirl doesn't support any of this.

@@ -2,13 +2,13 @@
 
 Show any number on a Smiirl flip counter, with a small self-hosted server that stands in for the Smiirl API.
 
-![Smiirl split-flap flip counter showing 1234](docs/img/display.svg)
-
 A Smiirl counter is a split-flap display that shows one number from Smiirl's cloud. It's usually sold as an Instagram follower counter. I wanted mine to show the numbers my team works from each day. Smiirl sells a separate Custom model for your own numbers, and the settings on my model have no way to switch over.
 
 So this is a server that answers the counter's requests in Smiirl's place. The counter shows whatever number I send it, and nothing on the counter itself is changed. It isn't a Smiirl product.
 
 You don't need the hardware to try it. The repo includes a pretend counter that runs in a terminal.
+
+![Terminal output of the demo: a curl request sets 1234, and the pretend counter draws five flaps reading blank, 1, 2, 3, 4](docs/img/simulator.png)
 
 ## Try the Smiirl counter simulator in two minutes
 
@@ -119,13 +119,15 @@ Settings are environment variables:
 | `SMIIRL_SETTLE` | `10` | Minimum seconds between two different values |
 | `SMIIRL_TLS_WATCH` | off | Set to `1` to log HTTPS attempts on port 443, in case a firmware update starts using it |
 
-## What went wrong along the way
+## Three things that cost me the most time
 
-Three things cost the most time. The longer version, with the attempts that went nowhere, is in [NOTES.txt](NOTES.txt).
+The longer version, with the attempts that went nowhere, is in [NOTES.txt](NOTES.txt).
 
-- **The counter went silent after my first version.** I kept `GET /number` open the way the display poll is kept open. That request is the counter's internet check, and it wants 12 exact bytes at once. Anything slower and it decides it's offline.
-- **Every digit was wrong by the same amount.** Each change turns each drum one full revolution. I sent a second value while the drums were still turning and they stopped out of step. The server now waits 10 seconds between different values, and the setup guide covers recalibrating.
-- **Opening the counter's settings page stopped it polling.** It stays stopped until it restarts. I leave those pages alone now, except to calibrate.
+The counter went silent after my first version. I had kept `GET /number` open the way the display poll is kept open, but that request is the counter's internet check and it wants 12 exact bytes at once. Anything slower and it decides it's offline.
+
+Then every digit was wrong by the same amount. Each change turns each drum one full revolution, and I had sent a second value while the drums were still turning, so they stopped out of step. The server now waits 10 seconds between different values, and the setup guide covers recalibrating.
+
+Opening the counter's settings page also stopped it polling, and it stays stopped until it restarts. I leave those pages alone now, except to calibrate.
 
 ## Tests
 
@@ -137,9 +139,9 @@ The tests start the server on a spare local port. They check the display encodin
 
 ## How I built this
 
-I built this with Claude Code. The goal and the decisions along the way were mine. Claude Code ran the packet captures and wrote most of the Python and the tests to my direction. The protocol details were checked against Jon Pulsifer's working stand-in, credited below.
+The goal and the decisions were mine. I built it with Claude Code, which ran the packet captures and wrote most of the Python and the tests to my direction. The protocol details were checked against Jon Pulsifer's working stand-in, credited below.
 
-Published as a snapshot on December 21, 2026; my own setup and its history stay private.
+Published as a snapshot on December 21, 2026. My own setup and its history stay private.
 
 ## Credit
 

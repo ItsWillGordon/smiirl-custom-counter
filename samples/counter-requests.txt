@@ -1,6 +1,7 @@
 Two minutes of what the counter asks for, from the server's trace.log,
-December 2026. Times are minutes and seconds from the first line. The device id and key are masked and the display value is
-changed. The lines are otherwise as logged.
+December 2026. Times are minutes and seconds from the first line. The device
+id and key are masked and the display value is changed. The lines are
+otherwise as logged.
 
 One bootstrap a minute, a display poll roughly every 14 seconds in between.
 The value didn't change in this stretch, so every poll was held for the full
