@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+number.json
+*.log
+.DS_Store
+.env
+.claude/
+*.tmp
+*.log.1
