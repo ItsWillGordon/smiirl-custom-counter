@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="How a request travels from the Smiirl counter, through your network's DNS, to server.py">
+<title>Request flow</title>
+<rect x="1" y="1" width="1198" height="518" rx="28" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="2"/>
+<rect x="60" y="48" width="300" height="120" rx="18" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="210.0" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1d1d1f">Smiirl counter</text>
+<text x="210.0" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#515154">ESP32 firmware</text>
+<rect x="450" y="48" width="300" height="120" rx="18" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="600.0" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1d1d1f">Your network's DNS</text>
+<text x="600.0" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="400" fill="#515154">api.smiirl.com</text>
+<text x="600.0" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#515154">points to your server</text>
+<rect x="840" y="48" width="300" height="120" rx="18" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="990.0" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="600" fill="#1d1d1f">server.py</text>
+<text x="990.0" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#515154">this project</text>
+<path d="M372 108 H436" stroke="#1d1d1f" stroke-width="2" fill="none"/><path d="M427 101 L437 108 L427 115" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M762 108 H826" stroke="#1d1d1f" stroke-width="2" fill="none"/><path d="M817 101 L827 108 L817 115" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1d1d1f">What the counter asks, in order</text>
+<path d="M60 240 H790" stroke="#d2d2d7" stroke-width="1"/>
+<text x="60" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#515154">1</text>
+<text x="88" y="276" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#1d1d1f">GET /number</text>
+<path d="M372 271 H400" stroke="#1d1d1f" stroke-width="2" fill="none"/><path d="M391 264 L401 271 L391 278" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="276" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#1d1d1f">{"number":1}</text>
+<text x="580" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#515154">internet check</text>
+<path d="M60 298 H790" stroke="#d2d2d7" stroke-width="1"/>
+<text x="60" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#515154">2</text>
+<text x="88" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#1d1d1f">GET /v1.0/&lt;id&gt;/&lt;key&gt;</text>
+<path d="M372 329 H400" stroke="#1d1d1f" stroke-width="2" fill="none"/><path d="M391 322 L401 329 L391 336" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1d1d1f">where to poll</text>
+<path d="M60 356 H790" stroke="#d2d2d7" stroke-width="1"/>
+<text x="60" y="392" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#515154">3</text>
+<text x="88" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#1d1d1f">POST /v1.0/&lt;id&gt;/&lt;key&gt;/status</text>
+<path d="M372 387 H400" stroke="#1d1d1f" stroke-width="2" fill="none"/><path d="M391 380 L401 387 L391 394" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="392" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1d1d1f">acknowledged</text>
+<path d="M60 414 H790" stroke="#d2d2d7" stroke-width="1"/>
+<text x="60" y="450" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#515154">4</text>
+<text x="88" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#1d1d1f">GET /&lt;id&gt;/number</text>
+<path d="M372 445 H400" stroke="#1d1d1f" stroke-width="2" fill="none"/><path d="M391 438 L401 445 L391 452" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#1d1d1f">{"number":<tspan fill="#0066cc" font-weight="600">1234</tspan>}</text>
+<text x="580" y="450" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#515154">long poll, answers on change</text>
+<path d="M60 472 H790" stroke="#d2d2d7" stroke-width="1"/>
+<rect x="870" y="372" width="240" height="100" rx="18" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="990" y="414" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1d1d1f">You</text>
+<text x="990" y="444" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#1d1d1f">/set?n=<tspan fill="#0066cc" font-weight="600">1234</tspan></text>
+<path d="M990 360 V182" stroke="#1d1d1f" stroke-width="2" fill="none"/><path d="M983 191 L990 181 L997 191" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
