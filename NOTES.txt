@@ -58,7 +58,7 @@ With its traffic arriving at the server, the counter went silent. Two causes:
 After that the number showed, with every digit off by the same amount. Each
 change turns every drum one full revolution, and a value sent mid-turn leaves
 them out of step. Fix: different values at least 10 s apart (SETTLE in
-server.py), then one calibration pass. Calibration done at 15:48 and it has
+server.py), then one calibration pass. Calibration done the same day and it has
 been right since.
 
 Flaps per drum: 0-9, "a" blank, "b" stripes. An int gets leading blanks. A

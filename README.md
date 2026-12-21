@@ -137,13 +137,15 @@ The tests start the server on a spare local port. They check the display encodin
 
 ## How I built this
 
-I built this with Claude Code. The goal and the decisions along the way were mine, and so was the hands-on work with the counter, including the calibration. Claude Code ran the packet captures and wrote most of the Python and the tests to my direction. The protocol details were checked against Jon Pulsifer's working stand-in, credited below.
+I built this with Claude Code. The goal and the decisions along the way were mine. Claude Code ran the packet captures and wrote most of the Python and the tests to my direction. The protocol details were checked against Jon Pulsifer's working stand-in, credited below.
+
+Published as a snapshot on December 21, 2026; my own setup and its history stay private.
 
 ## Credit
 
 [jonpulsifer/infra](https://github.com/jonpulsifer/infra) runs a Smiirl counter from a homelab. Its `apps/smiirl` stand-in showed which replies the firmware depends on.
 
-This project isn't affiliated with Smiirl. "Smiirl" is their trademark.
+This project isn't affiliated with Smiirl or Instagram. Their names are their trademarks.
 
 ## Licence
 
